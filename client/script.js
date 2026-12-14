@@ -1,14 +1,17 @@
 /* ============================================================
    Dharshini B — interactive portfolio
-   
+   EDIT HERE: your projects, then everything else just works.
    ============================================================ */
 const PROJECTS = [
-  { title: "Your Project One", desc: "One sentence on what it does and why it matters. Mention the impact or the hard problem you solved.", tags: ["Java", "Spring"], github: "https://github.com/dharshinib0107-cpu", live: "" },
-  { title: "Your Project Two", desc: "A full stack app: what the user can do, and what you built on the front end and the back end.", tags: ["JavaScript", "Node.js", "SQL"], github: "https://github.com/dharshinib0107-cpu", live: "" },
-  { title: "Your Project Three", desc: "An algorithms, data or open source project. Add a link to the repo or a live demo.", tags: ["Python"], github: "https://github.com/dharshinib0107-cpu", live: "" }
+  { featured: true, title: "Bug Hunt Portfolio", desc: "This very website: a hand-built interactive portfolio with a cursor-reactive particle portrait, a playable Bug Hunt game where developer bugs run from your cursor, and a BFS vs A* pathfinding playground. Built with vanilla JavaScript, Canvas and CSS, with no frameworks.", tags: ["JavaScript", "Canvas", "CSS", "Algorithms"], images: ["assets/images/game.png"], github: "https://github.com/dharshinib0107-cpu/dharshini-portfolio", live: "https://dharshini-portfolio-kappa.vercel.app" },
+  { title: "AuraFields", desc: "LoRa-based disaster alert prototype exploring early flood detection and offline communication, so warnings still reach people when the internet is down.", tags: ["LoRa", "IoT", "Embedded", "Disaster Management"], images: ["assets/images/cmrproject1.jpeg", "assets/images/cmrproject2.jpeg", "assets/images/cmrproject3.jpeg", "assets/images/cmrproject4.jpeg", "assets/images/cmrproject5.jpeg"], github: "", live: "" },
+  { title: "DrainDNA", desc: "Smart drainage monitoring platform that combines physical prototyping, QR-based inspections and digital reporting.", tags: ["IoT", "QR Inspection", "Web"], images: [], github: "", live: "" },
+  { title: "Shield-i", desc: "Full-stack internship verification platform with rule-based scam detection and risk classification.", tags: ["Full Stack", "Rule-based Detection"], images: [], github: "", live: "" },
+  { title: "Taskly", desc: "Full-stack task management application with Kanban workflows, authentication and persistent task tracking.", tags: ["Full Stack", "Auth", "Kanban"], images: [], github: "", live: "" },
+  { title: "1M1B: Local Sustainability Podcast", desc: "Created a clean-energy awareness podcast initiative, reaching 15+ listeners and collecting 30 audience responses through community engagement.", tags: ["Community", "Sustainability", "Content"], images: ["assets/images/1M1Bproject.png"], github: "", live: "" }
 ];
 const EMAIL = "dharshinib0107@gmail.com";
-const PORTRAIT_SRC = "assets/images/me.png";   
+const PORTRAIT_SRC = "assets/images/me.png";   // optional photo; falls back to your initials if missing
 const PORTRAIT_FALLBACK_TEXT = "DB";
 
 (() => {
@@ -29,8 +32,9 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
 
   /* ---------- Projects ---------- */
   $("#projectGrid").innerHTML = PROJECTS.map(p => `
-    <article class="card tilt">
-      <div class="folder" aria-hidden="true">🗂</div>
+    <article class="card tilt${p.featured ? " featured" : ""}">
+      ${p.images && p.images.length ? `<div class="shot" data-imgs='${esc(JSON.stringify(p.images))}'><img src="${esc(p.images[0])}" alt="${esc(p.title)} screenshot" loading="lazy">${p.images.length > 1 ? `<span class="count mono">1 / ${p.images.length} · hover</span>` : ""}</div>` : `<div class="folder" aria-hidden="true">🗂</div>`}
+      ${p.featured ? `<span class="badge mono">★ featured · playable</span>` : ""}
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.desc)}</p>
       <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
@@ -39,6 +43,14 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
         ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>` : ""}
       </div>
     </article>`).join("");
+  // hovering a multi-image card cycles through its photos
+  $$(".shot").forEach(box => {
+    const imgs = JSON.parse(box.dataset.imgs); if (imgs.length < 2) return;
+    const img = $("img", box), cnt = $(".count", box); let i = 0, t;
+    const show = n => { i = n % imgs.length; img.src = imgs[i]; cnt.textContent = `${i + 1} / ${imgs.length} · hover`; };
+    box.closest(".card").addEventListener("pointerenter", () => { t = setInterval(() => show(i + 1), 1000); });
+    box.closest(".card").addEventListener("pointerleave", () => { clearInterval(t); show(0); });
+  });
 
   /* ---------- Tilt + cursor spotlight on cards ---------- */
   $$(".tilt").forEach(el => {
