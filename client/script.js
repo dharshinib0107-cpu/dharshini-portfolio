@@ -4,7 +4,7 @@ const PROJECTS = [
   { title: "AuraFields", desc: "LoRa-based disaster alert prototype exploring early flood detection and offline communication, so warnings still reach people when the internet is down.", tags: ["LoRa", "IoT", "Embedded", "Disaster Management"], images: ["assets/images/cmrproject1.jpeg", "assets/images/cmrproject2.jpeg", "assets/images/cmrproject3.jpeg", "assets/images/cmrproject4.jpeg", "assets/images/cmrproject5.jpeg"], github: "", live: "" },
   { title: "DrainDNA", desc: "Smart drainage monitoring platform that combines physical prototyping, QR-based inspections and digital reporting.", tags: ["IoT", "QR Inspection", "Web"], images: [], github: "", live: "" },
   { title: "Shield-i", desc: "Full-stack internship verification platform with rule-based scam detection and risk classification.", tags: ["Full Stack", "Rule-based Detection"], images: [], github: "", live: "" },
-  { title: "Taskly", desc: "Full-stack task management application with Kanban workflows, authentication and persistent task tracking.", tags: ["Full Stack", "Auth", "Kanban"], images: [], github: "", live: "" },
+  { title: "Taskly", desc: "Full-stack task management application with Kanban workflows, authentication and persistent task tracking.", tags: ["Full Stack"], images: [], github: "", live: "" },
   { title: "1M1B: Local Sustainability Podcast", desc: "Created a clean-energy awareness podcast initiative, reaching 15+ listeners and collecting 30 audience responses through community engagement.", tags: ["Community", "Sustainability", "Content"], images: ["assets/images/1M1Bproject.png"], github: "", live: "" }
 ];
 const EMAIL = "dharshinib0107@gmail.com";
