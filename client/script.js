@@ -8,7 +8,7 @@ const PROJECTS = [
   { title: "Your Project Three", desc: "An algorithms, data or open source project. Add a link to the repo or a live demo.", tags: ["Python"], github: "https://github.com/dharshinib0107-cpu", live: "" }
 ];
 const EMAIL = "dharshinib0107@gmail.com";
-const PORTRAIT_SRC = "assets/me.jpg";   
+const PORTRAIT_SRC = "assets/images/me.png";   
 const PORTRAIT_FALLBACK_TEXT = "DB";
 
 (() => {
