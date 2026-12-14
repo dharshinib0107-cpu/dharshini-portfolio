@@ -1,6 +1,6 @@
 /* ============================================================
    Dharshini B — interactive portfolio
-   EDIT HERE: your projects, then everything else just works.
+   
    ============================================================ */
 const PROJECTS = [
   { title: "Your Project One", desc: "One sentence on what it does and why it matters. Mention the impact or the hard problem you solved.", tags: ["Java", "Spring"], github: "https://github.com/dharshinib0107-cpu", live: "" },
@@ -8,7 +8,7 @@ const PROJECTS = [
   { title: "Your Project Three", desc: "An algorithms, data or open source project. Add a link to the repo or a live demo.", tags: ["Python"], github: "https://github.com/dharshinib0107-cpu", live: "" }
 ];
 const EMAIL = "dharshinib0107@gmail.com";
-const PORTRAIT_SRC = "assets/me.jpg";   // optional photo; falls back to your initials if missing
+const PORTRAIT_SRC = "assets/me.jpg";   
 const PORTRAIT_FALLBACK_TEXT = "DB";
 
 (() => {
