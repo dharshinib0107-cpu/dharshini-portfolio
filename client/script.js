@@ -1,7 +1,4 @@
-/* ============================================================
-   Dharshini B — interactive portfolio
-   EDIT HERE: your projects, then everything else just works.
-   ============================================================ */
+
 const PROJECTS = [
   { featured: true, title: "Bug Hunt Portfolio", desc: "This very website: a hand-built interactive portfolio with a cursor-reactive particle portrait, a playable Bug Hunt game where developer bugs run from your cursor, and a BFS vs A* pathfinding playground. Built with vanilla JavaScript, Canvas and CSS, with no frameworks.", tags: ["JavaScript", "Canvas", "CSS", "Algorithms"], images: ["assets/images/game.png"], github: "https://github.com/dharshinib0107-cpu/dharshini-portfolio", live: "https://dharshini-portfolio-kappa.vercel.app" },
   { title: "AuraFields", desc: "LoRa-based disaster alert prototype exploring early flood detection and offline communication, so warnings still reach people when the internet is down.", tags: ["LoRa", "IoT", "Embedded", "Disaster Management"], images: ["assets/images/cmrproject1.jpeg", "assets/images/cmrproject2.jpeg", "assets/images/cmrproject3.jpeg", "assets/images/cmrproject4.jpeg", "assets/images/cmrproject5.jpeg"], github: "", live: "" },
@@ -11,7 +8,7 @@ const PROJECTS = [
   { title: "1M1B: Local Sustainability Podcast", desc: "Created a clean-energy awareness podcast initiative, reaching 15+ listeners and collecting 30 audience responses through community engagement.", tags: ["Community", "Sustainability", "Content"], images: ["assets/images/1M1Bproject.png"], github: "", live: "" }
 ];
 const EMAIL = "dharshinib0107@gmail.com";
-const PORTRAIT_SRC = "assets/images/me.png";   // optional photo; falls back to your initials if missing
+const PORTRAIT_SRC = "assets/images/me.png";   
 const PORTRAIT_FALLBACK_TEXT = "DB";
 
 (() => {
@@ -30,7 +27,7 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
   }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---------- Projects ---------- */
+  
   $("#projectGrid").innerHTML = PROJECTS.map(p => `
     <article class="card tilt${p.featured ? " featured" : ""}">
       ${p.images && p.images.length ? `<div class="shot" data-imgs='${esc(JSON.stringify(p.images))}'><img src="${esc(p.images[0])}" alt="${esc(p.title)} screenshot" loading="lazy">${p.images.length > 1 ? `<span class="count mono">1 / ${p.images.length} · hover</span>` : ""}</div>` : `<div class="folder" aria-hidden="true">🗂</div>`}
@@ -43,7 +40,7 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
         ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>` : ""}
       </div>
     </article>`).join("");
-  // hovering a multi-image card cycles through its photos
+  
   $$(".shot").forEach(box => {
     const imgs = JSON.parse(box.dataset.imgs); if (imgs.length < 2) return;
     const img = $("img", box), cnt = $(".count", box); let i = 0, t;
@@ -52,7 +49,7 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
     box.closest(".card").addEventListener("pointerleave", () => { clearInterval(t); show(0); });
   });
 
-  /* ---------- Tilt + cursor spotlight on cards ---------- */
+  
   $$(".tilt").forEach(el => {
     el.addEventListener("pointermove", e => {
       const r = el.getBoundingClientRect();
@@ -63,7 +60,7 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
     el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   });
 
-  /* ---------- Scroll reveal, active nav, counters ---------- */
+  
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); countUp(e.target); }
   }), { threshold: 0.12 });
@@ -85,13 +82,13 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
   }), { rootMargin: "-45% 0px -50% 0px" });
   $$("main section[id]").forEach(s => spy.observe(s));
 
-  /* ---------- Tabs ---------- */
+  
   $$(".tabs button").forEach(btn => btn.addEventListener("click", () => {
     $$(".tabs button").forEach(b => b.setAttribute("aria-selected", b === btn));
     $$(".tabpanel").forEach(p => p.hidden = p.id !== "tab-" + btn.dataset.tab);
   }));
 
-  /* ---------- Background constellation that follows the cursor ---------- */
+  
   (function bg() {
     const c = $("#bg"), ctx = c.getContext("2d"); let w, h, nodes = [];
     function size() {
@@ -124,7 +121,7 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
     size(); addEventListener("resize", () => { size(); if (reduce) frame(); }); frame();
   })();
 
-  /* ---------- Particle portrait ---------- */
+  
   (function portrait() {
     const c = $("#portrait"), ctx = c.getContext("2d"), S = 440, STEP = 5;
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -188,7 +185,7 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
     img.src = PORTRAIT_SRC;
   })();
 
-  /* ---------- Algorithm playground: BFS vs A* ---------- */
+  
   (function playground() {
     const COLS = 32, ROWS = 14, CELL = 24, c = $("#pf"), ctx = c.getContext("2d"), stats = $("#pfStats");
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -259,7 +256,7 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
     draw();
   })();
 
-  /* ---------- Game mode: Bug Hunt ---------- */
+  
   const BUGS = [
     ["NullPointerException", "Java: always check for null before you dereference."],
     ["off-by-one", "Arrays start at 0, a classic LeetCode trap."],
@@ -317,7 +314,7 @@ const PORTRAIT_FALLBACK_TEXT = "DB";
   const toggleGame = () => (document.body.classList.contains("game") ? stopGame() : startGame());
   gameBtn.addEventListener("click", toggleGame);
 
-  /* ---------- Command palette (Ctrl/Cmd + K) ---------- */
+  
   const pal = $("#palette"), pin = $("#paletteInput"), plist = $("#paletteList");
   const go = id => () => $(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   const CMDS = [
