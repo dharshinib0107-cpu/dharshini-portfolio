@@ -64,7 +64,7 @@ Deployed on **Vercel** with the **Root Directory** set to `client`. Every push t
 
 ## About me
 
-Computer Science Engineering student and aspiring full stack developer. 400+ LeetCode problems solved, Vice President of my department's Gen AI Club, GSSoC contributor, and an intern at 1M1B.
+Computer Science Engineering student and aspiring full stack developer. 400+ LeetCode problems solved, Vice President of my department's Gen AI Club and an open source contributor.
 
 ## Contact
 
