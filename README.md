@@ -51,12 +51,6 @@ cd dharshini-portfolio/client
 npx serve .
 ```
 
-## Customise
-
-- **Projects:** edit the `PROJECTS` list at the top of `client/script.js`. Each entry takes a title, description, tags, images, GitHub link and live link.
-- **Photo:** save a picture in `client/assets/images/` and set `PORTRAIT_SRC` in `script.js`.
-- **Colours:** change the variables in the `:root` block at the top of `client/styles.css`.
-
 ## Deployment
 
 Deployed on **Vercel** with the **Root Directory** set to `client`. Every push to `main` redeploys the site automatically.
