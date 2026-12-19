@@ -120,7 +120,6 @@ Found a bug that isn't in the game? Have an idea? Open an issue or message me. S
 
 ## Acknowledgments
 
-- The idea of a portfolio with a game mode was inspired by [Gazi Jarin's portfolio](https://gazi.jarin.com).
 - Fonts: Outfit and JetBrains Mono, from Google Fonts.
 - My college mentors and faculty for their guidance.
 
