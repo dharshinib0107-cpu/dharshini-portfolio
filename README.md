@@ -1,75 +1,131 @@
 # Dharshini B | Interactive Portfolio
 
-My personal portfolio: a hand-built, fully interactive website made with **vanilla JavaScript, HTML Canvas and CSS**. There are no frameworks and no build step, so it loads fast and every interaction is written by me.
+![Portfolio preview](client/assets/images/game.png)
 
-**Live site:** https://dharshini-portfolio-kappa.vercel.app
+**A portfolio you can play with.** Chase particles, squash bugs, and race algorithms, all before you read a single project.
+
+[![Live Site](https://img.shields.io/badge/live-vercel-5eead4?style=flat-square)](https://dharshini-portfolio-kappa.vercel.app)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?style=flat-square)
+![Canvas](https://img.shields.io/badge/HTML-Canvas-e34f26?style=flat-square)
+![No Frameworks](https://img.shields.io/badge/frameworks-none-f9a8d4?style=flat-square)
 
 ---
 
-## Features
+## Why I built this
 
-- **Particle portrait:** my photo is drawn as thousands of particles that scatter away from the cursor, join up with lines around it, and re-form. A click bursts them apart.
-- **Cursor-reactive background:** a constellation of nodes that drifts toward the cursor and links to it.
-- **Bug Hunt mode:** a playable game. Bugs named after real developer problems (`NullPointerException`, `off-by-one`, `race condition`) crawl across the page and run away from the cursor. Squash all 8 to unlock a hidden message.
-- **Algorithm playground:** draw walls on a grid, then watch **BFS** and **A\*** search for the shortest path, with live counts of visited cells and path length.
-- **Command palette:** press `Ctrl/Cmd + K` to jump to any section, start the game or copy my email.
-- **3D tilt project cards** with a spotlight that follows the cursor, and image galleries that cycle on hover.
-- **Accessible by design:** keyboard navigation, visible focus states, a skip link, and support for `prefers-reduced-motion`.
-- **Responsive** on phones, tablets and desktops.
+Most portfolios are a list of links. I wanted mine to show how I think, so I turned the page itself into a small playground. Every effect is hand-written with the Canvas API, with no animation libraries and no frameworks.
 
-## Tech stack
+I was inspired by the idea of a portfolio with its own game mode. I designed the game, the visuals and the code from scratch around things I care about: debugging, data structures and algorithms.
 
-| Area | Tools |
+> "What if a portfolio was something you could actually play?"
+
+**Things that shaped it**
+
+- Developer life: the bugs in the game are the ones I have actually fought.
+- My DSA practice: 400+ LeetCode problems, so there is a pathfinding playground built in.
+- Command-line speed: a `Ctrl/Cmd + K` palette to jump anywhere.
+
+---
+
+## What's inside
+
+```
+Visitor moves cursor ──▶ particles scatter, then re-form
+        │
+        ├──▶ turn on Bug Hunt ──▶ squash 8 bugs ──▶ unlock a hidden message
+        │
+        └──▶ open the Playground ──▶ draw walls ──▶ BFS vs A*
+```
+
+### Interactions
+
+| Feature | How to use it |
 | --- | --- |
-| Structure | HTML5 |
-| Styling | CSS3 (custom properties, grid, flexbox) |
-| Logic and graphics | Vanilla JavaScript (ES6+), HTML Canvas API |
-| Hosting | Vercel |
-| Version control | Git and GitHub |
+| Particle portrait | Move the cursor over my photo. Click to burst it apart. |
+| Living background | Dots drift toward your cursor and join up with lines. |
+| Bug Hunt mode | Press the **BUG HUNT MODE** button, then click the bugs. |
+| Command palette | `Ctrl + K` (or `Cmd + K` on Mac) |
+| Project cards | Hover for a 3D tilt and a spotlight. Multi-photo cards cycle through screenshots. |
+| Algorithm playground | Drag on the grid to draw walls, then run **BFS** or **A\*** |
+
+### Bug Hunt rules
+
+- 8 bugs: `NullPointerException`, `off-by-one`, `race condition`, `memory leak`, `infinite loop`, `404 not found`, `merge conflict`, `stack overflow`.
+- Bugs **run away** when your cursor gets close.
+- Each squashed bug shows a one-line debugging tip.
+- Squash all 8 to pass the build and unlock a secret in the Contact section.
+
+### Playground rules
+
+- Start (green) and goal (pink) are fixed. You draw the walls.
+- **BFS** explores evenly in every direction. **A\*** uses a distance guess to head toward the goal.
+- The challenge: build a maze where A\* visits far fewer cells than BFS.
+
+---
+
+## Technical details
+
+| File | Purpose |
+| --- | --- |
+| `client/index.html` | Page structure, sections and content |
+| `client/styles.css` | Theme, layout, animations and responsive rules |
+| `client/script.js` | Projects data, particles, games, command palette |
+| `client/assets/images/` | Profile photo and project screenshots |
+
+**Under the hood**
+
+- Particle portrait: the photo is sampled pixel by pixel into points. Each point has a home position and is pulled back by a spring force. The cursor pushes points away.
+- Pathfinding: BFS uses a queue. A\* picks the cell with the lowest `g + h`, using Manhattan distance.
+- Performance: animations pause when off screen, and canvases are scaled to the device pixel ratio.
+- Accessibility: keyboard navigation, focus outlines, a skip link, and `prefers-reduced-motion` support.
 
 ## Project structure
 
 ```
 dharshini-portfolio/
-├── client/                # the website (this is what Vercel serves)
-│   ├── index.html         # page structure and content
-│   ├── styles.css         # theme, layout and animations
-│   ├── script.js          # projects list, particles, games, command palette
-│   └── assets/images/     # photo and project screenshots
-├── server/                # original backend from the first version
+├── client/
+│   ├── index.html
+│   ├── styles.css
+│   ├── script.js
+│   └── assets/
+│       └── images/
+├── server/
 └── README.md
 ```
 
-## Run it locally
-
-The client is static, so no install is needed.
+## Get started
 
 ```bash
 git clone https://github.com/dharshinib0107-cpu/dharshini-portfolio.git
 cd dharshini-portfolio/client
-# open index.html in your browser, or serve the folder:
 npx serve .
 ```
 
-## Deployment
+Or simply open `client/index.html` in your browser.
 
-Deployed on **Vercel** with the **Root Directory** set to `client`. Every push to `main` redeploys the site automatically.
+**Add your own projects:** edit the `PROJECTS` list at the top of `client/script.js`.
+
+---
 
 ## Featured projects
 
-- **Bug Hunt Portfolio:** this site, including its playable game and pathfinding playground.
-- **Pixel Patch Notes:** educational pixel games for engineers, including a garbage-collection puzzle with automated tests. [Live](https://dharshinib0107-cpu.github.io/pixel-patch-notes/)
-- **AuraFields:** LoRa-based disaster alert prototype for early flood detection and offline communication.
-- **DrainDNA, Shield-i, Taskly and 1M1B:** more on the live site.
+- **Bug Hunt Portfolio:** this site.
+- **Pixel Patch Notes:** educational pixel games for engineers. [Play it](https://dharshinib0107-cpu.github.io/pixel-patch-notes/)
+- **AuraFields:** LoRa-based flood alert prototype for offline communication.
+- **DrainDNA, Shield-i, Taskly, 1M1B:** see the live site.
 
-## About me
+## Feedback
 
-Computer Science Engineering student and aspiring full stack developer. 400+ LeetCode problems solved, Vice President of my department's Gen AI Club and an open source contributor.
+Found a bug that isn't in the game? Have an idea? Open an issue or message me. Suggestions are welcome.
 
-## Contact
+## Acknowledgments
 
-- Email: dharshinib0107@gmail.com
-- LinkedIn: https://www.linkedin.com/in/dharshini-b-014614381/
-- GitHub: https://github.com/dharshinib0107-cpu
+- The idea of a portfolio with a game mode was inspired by [Gazi Jarin's portfolio](https://gazi.jarin.com).
+- Fonts: Outfit and JetBrains Mono, from Google Fonts.
+- My college mentors and faculty for their guidance.
 
+---
 
+Made with curiosity, caffeine and a lot of `console.log`. 🌸
+
+**Contact:** dharshinib0107@gmail.com · [LinkedIn](https://www.linkedin.com/in/dharshini-b-014614381/) · [GitHub](https://github.com/dharshinib0107-cpu)
